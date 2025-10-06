@@ -801,7 +801,7 @@ void CL_Escape_f( void );
 // cl_demo.c
 //
 
-void DEM_Init( );
+void DEM_Init( void );
 
 void CL_StartupDemoHeader( void );
 void CL_DrawDemoRecording( void );
