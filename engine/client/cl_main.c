@@ -731,7 +731,7 @@ static void CL_UpdateClientData( void )
 	};
 
 	if( cls.demorecording )
-		memcpy( &oldcdat, &cdat, sizeof( oldcdat ));
+		oldcdat = cdat;
 
 	if( clgame.dllFuncs.pfnUpdateClientData( &cdat, cl.time ))
 	{
