@@ -721,7 +721,8 @@ static void CL_UpdateClientData( void )
 	if( cls.state != ca_active )
 		return;
 
-	client_data_t	cdat =
+	client_data_t oldcdat;
+	client_data_t cdat =
 	{
 		.viewangles = Vec3( cl.viewangles ),
 		.origin = Vec3( clgame.entities[cl.viewentity].origin ),
@@ -729,12 +730,18 @@ static void CL_UpdateClientData( void )
 		.fov = cl.local.scr_fov,
 	};
 
+	if( cls.demorecording )
+		oldcdat = cdat;
+
 	if( clgame.dllFuncs.pfnUpdateClientData( &cdat, cl.time ))
 	{
 		// grab changes if successful
 		VectorCopy( cdat.viewangles, cl.viewangles );
 		cl.local.scr_fov = cdat.fov;
 	}
+
+	if( cls.demorecording )
+		CL_WriteDemoClientData( &oldcdat );
 }
 
 /*
@@ -3949,6 +3956,8 @@ void CL_Init( void )
 		return; // nothing running on the client
 
 	CL_InitLocal();
+
+	DEM_Init();
 
 	VID_Init();	// init video
 

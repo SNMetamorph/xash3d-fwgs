@@ -802,6 +802,11 @@ void CL_Escape_f( void );
 //
 void CL_StartupDemoHeader( void );
 void CL_DrawDemoRecording( void );
+void CL_WriteDemoAnim( int anim, int body );
+void CL_WriteDemoClientData( client_data_t *cdata );
+void CL_WriteDemoSound( int channel, const char *sample, float vol, float attenuation, int flags, int pitch );
+void CL_WriteDemoStringCmd( const char *cmd );
+void CL_WriteDemoEvent( int flags, int idx, float delay, event_args_t *pargs );
 void CL_WriteDemoUserCmd( int cmdnumber );
 void CL_WriteDemoMessage( qboolean startup, int start, sizebuf_t *msg );
 void CL_WriteDemoUserMessage( int size, byte *buffer );
@@ -827,6 +832,7 @@ int CL_GetDemoComment( const char *demoname, char *comment );
 void CL_ParseEvent( sizebuf_t *msg, connprotocol_t proto );
 void CL_ParseReliableEvent( sizebuf_t *msg, connprotocol_t proto );
 void CL_SetEventIndex( const char *szEvName, int ev_index );
+void CL_QueueEvent( int flags, int index, float delay, event_args_t *args );
 void CL_PlaybackEvent( int flags, const edict_t *pInvoker, word eventindex, float delay, float *origin,
 	float *angles, float fparam1, float fparam2, int iparam1, int iparam2, int bparam1, int bparam2 );
 void CL_RegisterEvent( int lastnum, const char *szEvName, pfnEventHook func );
@@ -1260,6 +1266,11 @@ void ID_GetMD5ForAddress( char *key, netadr_t adr, size_t size );
 // titles.c
 //
 client_textmessage_t *CL_TextMessageParse( poolhandle_t mempool, char *pMemFile, int fileSize, int *numTitles );
+
+//
+// demofile.c
+//
+void DEM_Init( void );
 
 extern rgba_t g_color_table[8];
 extern triangleapi_t gTriApi;
